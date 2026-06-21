@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙奇·D·路飞 · 个人简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1a0f0a;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #fef6e9;
+            background-image: linear-gradient(145deg, #fff6e5 0%, #fdebd0 100%);
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 4px #d4a373 inset;
+            padding: 40px 45px 50px;
+            position: relative;
+            border-top: 8px solid #e63946;
+        }
+        /* 草帽装饰 */
+        .hat-badge {
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            font-size: 60px;
+            transform: rotate(10deg);
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #2d1b0e;
+            letter-spacing: 2px;
+            border-left: 8px solid #e63946;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+        .subhead {
+            font-size: 1.2rem;
+            color: #7f4f24;
+            margin-left: 28px;
+            margin-bottom: 30px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .subhead span {
+            background: #e63946;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .section {
+            background: rgba(255, 248, 235, 0.6);
+            border-radius: 30px;
+            padding: 22px 28px;
+            margin-top: 24px;
+            box-shadow: 0 4px 12px rgba(100, 60, 30, 0.1);
+            border: 1px solid #e9d6bc;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #4a2c17;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px dashed #d4a373;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .section-title small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #8b6b4b;
+            margin-left: auto;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 30px;
+        }
+        .info-item {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px dotted #dcc4ac;
+            padding: 6px 0;
+        }
+        .info-item .label {
+            font-weight: 700;
+            color: #5a3e28;
+            width: 100px;
+            flex-shrink: 0;
+        }
+        .info-item .value {
+            color: #2d1b0e;
+        }
+        .bounty-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 6px;
+        }
+        .bounty-list .b-item {
+            background: #f0dcc6;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #3e2a18;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 6px 0 2px;
+        }
+        .tag {
+            background: #c89f7a;
+            color: #1f130b;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .tag-red {
+            background: #e63946;
+            color: #fff;
+        }
+        .ability-box {
+            background: #2d1b0e;
+            color: #f5e7d8;
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin: 12px 0 8px;
+        }
+        .ability-box strong {
+            color: #ffb07c;
+        }
+        .quote-block {
+            background: #e7d4be;
+            padding: 18px 24px;
+            border-radius: 50px 50px 50px 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d1b0e;
+            margin: 10px 0 4px;
+            position: relative;
+        }
+        .quote-block::before {
+            content: "“";
+            font-size: 3rem;
+            color: #b4835a;
+            margin-right: 6px;
+        }
+        .quote-block::after {
+            content: "”";
+            font-size: 3rem;
+            color: #b4835a;
+            margin-left: 6px;
+        }
+        .member-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+        .member-list .m {
+            background: #f7eee3;
+            padding: 3px 14px;
+            border-radius: 30px;
+            border: 1px solid #d4b89b;
+            font-size: 0.95rem;
+        }
+        .timeline {
+            margin: 6px 0;
+        }
+        .timeline .tl-item {
+            display: flex;
+            gap: 14px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #dfcdb8;
+        }
+        .timeline .tl-year {
+            font-weight: 800;
+            color: #a5532b;
+            width: 110px;
+            flex-shrink: 0;
+        }
+        .footer-note {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #7f5d3f;
+            border-top: 2px solid #d4a373;
+            padding-top: 18px;
+            font-weight: 500;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 25px 18px; }
+            h1 { font-size: 2.2rem; padding-left: 12px; }
+            .grid-2col { grid-template-columns: 1fr; gap: 10px; }
+            .section { padding: 16px 18px; }
+            .quote-block { font-size: 1rem; padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hat-badge">👒</div>
+
+    <h1>蒙奇·D·路飞</h1>
+    <div class="subhead">
+        <span>⚓ 草帽海贼团 · 船长</span>
+        <span>🔥 极恶世代</span>
+        <span>☀️ 太阳神·尼卡</span>
+        <span>🏴‍☠️ 悬赏金 30亿贝里</span>
+    </div>
+
+    <!-- 基础信息 -->
+    <div class="section">
+        <div class="section-title">📋 基础信息 <small>Monkey D. Luffy</small></div>
+        <div class="grid-2col">
+            <div>
+                <div class="info-item"><span class="label">性别</span><span class="value">男</span></div>
+                <div class="info-item"><span class="label">年龄</span><span class="value">19岁（漫画当前）</span></div>
+                <div class="info-item"><span class="label">出生地</span><span class="value">东海 · 风车村</span></div>
+                <div class="info-item"><span class="label">生日</span><span class="value">5月5日（日本儿童节）</span></div>
+            </div>
+            <div>
+                <div class="info-item"><span class="label">身高</span><span class="value">174 cm</span></div>
+                <div class="info-item"><span class="label">星座</span><span class="value">金牛座</span></div>
+                <div class="info-item"><span class="label">代表色</span><span class="value">红色</span></div>
+                <div class="info-item"><span class="label">出身家族</span><span class="value">蒙奇家族（爷爷卡普，父亲龙）</span></div>
+            </div>
+        </div>
+        <div style="margin-top: 14px;">
+            <div style="font-weight:700; color:#4a2c17;">💰 悬赏金演变</div>
+            <div class="bounty-list">
+                <span class="b-item">3,000万贝里（东海）</span>
+                <span class="b-item">1亿贝里（阿拉巴斯坦）</span>
+                <span class="b-item">3亿贝里（司法岛）</span>
+                <span class="b-item">4亿贝里（顶上战争）</span>
+                <span class="b-item">5亿贝里（德雷斯罗萨）</span>
+                <span class="b-item">15亿贝里（蛋糕岛）</span>
+                <span class="b-item">30亿贝里（和之国）</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 角色定位 -->
+    <div class="section">
+        <div class="section-title">🎯 角色定位</div>
+        <div><span style="font-weight:700;">身份标签：</span>
+            <div class="tag-group">
+                <span class="tag tag-red">草帽海贼团船长</span>
+                <span class="tag">极恶世代之一</span>
+                <span class="tag">太阳神尼卡</span>
+                <span class="tag">四皇（新）</span>
+                <span class="tag">D之一族</span>
+                <span class="tag">霸王色持有者</span>
+            </div>
+        </div>
+        <div style="margin-top: 14px;">
+            <span style="font-weight:700;">性格特征：</span>
+            <div style="margin-top: 4px; line-height:1.7;">
+                <strong>· 单纯直率</strong> — 心里想什么就说什么，从不掩饰情绪。<br>
+                <strong>· 百折不挠</strong> — 即使被打倒无数次，也一定会站起来继续战斗。<br>
+                <strong>· 伙伴至上</strong> — 为了同伴可以毫不犹豫地向世界宣战。<br>
+                <strong>· 贪吃且天真</strong> — 对肉和冒险有着近乎偏执的热爱，却总在关键时刻展现惊人的洞察力。
+            </div>
+        </div>
+        <div style="margin-top: 12px;">
+            <span style="font-weight:700;">🌟 梦想与终极目标：</span>
+            <div style="background: #f0e0ce; border-radius: 20px; padding: 10px 18px; margin-top: 6px;">
+                “<strong>成为海贼王</strong>”—— 不是出于统治或征服，而是因为那是<strong>“世界上最自由的人”</strong>才能抵达的称号。他要找到ONE PIECE，实现与香克斯的约定，并让所有伙伴的梦想一起扬帆。
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心能力 -->
+    <div class="section">
+        <div class="section-title">⚔️ 核心能力</div>
+        <div class="ability-box">
+            <div style="font-size:1.3rem; font-weight:800; color:#ffb07c;">🍎 恶魔果实 · 橡胶果实（人人果实·幻兽种·尼卡形态）</div>
+            <p style="margin-top:8px;">
+                最初被视为“超人系·橡胶果实”，实则真名为 <strong>“人人果实·幻兽种·尼卡形态”</strong>。
+                觉醒后解放了“太阳神尼卡”的力量，身体获得<strong>更自由的变形能力</strong>，能将周围环境转化为橡胶，并以 <strong>“五档”</strong> 形态战斗——皮肤变为白色，头发与披风如云朵般飘动，心跳如“解放之鼓”般响彻战场。
+            </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 6px;">
+            <div style="flex:1; min-width:150px; background:#f7ede2; border-radius:18px; padding:12px 16px;">
+                <div style="font-weight:800; color:#a5532b;">👁️ 见闻色霸气</div>
+                <div style="font-size:0.95rem;">感知气息、预判攻击，已能短暂“看见未来”。</div>
+            </div>
+            <div style="flex:1; min-width:150px; background:#f7ede2; border-radius:18px; padding:12px 16px;">
+                <div style="font-weight:800; color:#a5532b;">🛡️ 武装色霸气</div>
+                <div style="font-size:0.95rem;">硬化攻击与防御，可触及自然系实体，高阶应用“内部破坏”。</div>
+            </div>
+            <div style="flex:1; min-width:150px; background:#f7ede2; border-radius:18px; padding:12px 16px;">
+                <div style="font-weight:800; color:#a5532b;">⚡ 霸王色霸气</div>
+                <div style="font-size:0.95rem;">天选之人的资质，可震慑或击晕弱者；高阶可进行“缠绕”与“隔空打击”。</div>
+            </div>
+        </div>
+        <div>
+            <div style="font-weight:700; margin-bottom:4px;">💥 经典战斗招式</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px 12px;">
+                <span class="tag">橡胶橡胶·火箭炮</span>
+                <span class="tag">橡胶橡胶·象枪</span>
+                <span class="tag">橡胶橡胶·大蛇炮</span>
+                <span class="tag">橡胶橡胶·猿王枪</span>
+                <span class="tag">橡胶橡胶·业火手枪</span>
+                <span class="tag">橡胶橡胶·白星枪</span>
+                <span class="tag">橡胶橡胶·巨人回旋弹</span>
+                <span class="tag">五档·猿神枪</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 重要伙伴 -->
+    <div class="section">
+        <div class="section-title">👒 重要伙伴</div>
+        <div style="font-weight:700; margin-bottom:4px;">草帽海贼团 十位成员</div>
+        <div class="member-list">
+            <span class="m">罗罗诺亚·索隆（战斗员）</span>
+            <span class="m">娜美（航海士）</span>
+            <span class="m">乌索普（狙击手）</span>
+            <span class="m">山治（厨师）</span>
+            <span class="m">托尼托尼·乔巴（船医）</span>
+            <span class="m">妮可·罗宾（考古学家）</span>
+            <span class="m">弗兰奇（船匠）</span>
+            <span class="m">布鲁克（音乐家）</span>
+            <span class="m">甚平（舵手）</span>
+            <span class="m">（梅利号＆桑尼号 亦是伙伴）</span>
+        </div>
+        <div style="margin-top: 14px;">
+            <div style="font-weight:700;">🤝 关键盟友</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:4px;">
+                <span class="tag">红发香克斯（引路人）</span>
+                <span class="tag">特拉法尔加·罗</span>
+                <span class="tag">白胡子海贼团</span>
+                <span class="tag">和之国武士（光月一族）</span>
+                <span class="tag">革命军（父亲龙）</span>
+                <span class="tag">鱼人岛 · 白星</span>
+                <span class="tag">基德 & 基拉</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关键经历 -->
+    <div class="section">
+        <div class="section-title">⛵ 关键经历</div>
+        <div class="timeline">
+            <div class="tl-item"><span class="tl-year">童年 · 风车村</span> 与红发香克斯相遇，被其气概折服，误食橡胶果实，并被香克斯托付<strong>“草帽”</strong>，立下“成为海贼王”的誓言。</div>
+            <div class="tl-item"><span class="tl-year">东海篇</span> 集结索隆、娜美、乌索普、山治，击败阿龙、克里克等，悬赏3000万贝里，正式启航。</div>
+            <div class="tl-item"><span class="tl-year">伟大航路前半段</span> 经历阿拉巴斯坦（击败克洛克达尔）、空岛（敲响黄金钟）、司法岛（烧毁世界政府旗帜，宣战全世界）、恐怖三桅船、香波地群岛（被熊拍飞）等，逐步成长为超新星。</div>
+            <div class="tl-item"><span class="tl-year">顶上战争</span> 为营救哥哥艾斯，闯入海军本部马林梵多，亲眼目睹艾斯为保护自己而牺牲，身心遭受重创，后由雷利引导重新振作。</div>
+            <div class="tl-item"><span class="tl-year">新世界篇</span> 两年修炼后重聚，经历鱼人岛、庞克哈萨德、德雷斯罗萨（击败多弗朗明哥）、蛋糕岛（与卡塔库栗激战，悬赏升至15亿）。</div>
+            <div class="tl-item"><span class="tl-year">和之国 · 鬼岛决战</span> 与武士、罗、基德等同盟，历经苦战最终<strong>觉醒尼卡形态</strong>，击败“百兽”凯多，悬赏金飙升至 <strong>30亿贝里</strong>，被世界公认为“新四皇”之一。</div>
+        </div>
+    </div>
+
+    <!-- 人物金句 -->
+    <div class="section">
+        <div class="section-title">🗣️ 人物金句</div>
+        <div class="quote-block">我是要成为海贼王的男人！</div>
+        <div class="quote-block">海贼王是世界上最自由的人！</div>
+        <div class="quote-block">我不需要什么无敌的力量，我需要的是伙伴！</div>
+        <div class="quote-block">如果放弃的话，就永远无法实现梦想了。</div>
+        <div class="quote-block">我不会剑术，也不懂航海，也不会做菜，甚至不会说谎……但我能打赢你！</div>
+    </div>
+
+    <!-- 人物评价 -->
+    <div class="section">
+        <div class="section-title">🌟 人物评价 · 精神内核</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background: #dcc4ac; padding:12px 20px; border-radius:30px;">
+                <strong style="color:#4a2c17; font-size:1.2rem;">🏴 自由</strong>
+                <p style="margin-top:4px; line-height:1.7;">路飞的“自由”不是为所欲为，而是<strong>忠于自我、不受任何权威与命运束缚</strong>。他拒绝成为英雄，因为英雄要分享肉；他敢于向天龙人挥拳，因为“那里有需要帮助的朋友”。他的自由，是让每一个遇见他的人都敢追随自己的梦想——哪怕与世界为敌。</p>
+            </div>
+            <div style="background: #dcc4ac; padding:12px 20px; border-radius:30px;">
+                <strong style="color:#4a2c17; font-size:1.2rem;">🤝 伙伴</strong>
+                <p style="margin-top:4px; line-height:1.7;">对路飞而言，伙伴就是<strong>“比海贼王更重要的存在”</strong>。他从不把伙伴当作船员，而是视为可以托付生命的家人。司法岛烧旗、推进城独闯、顶上战争不顾一切——他用行动证明：<strong>没有同伴的冒险毫无意义，而只要伙伴在，他就绝不会输。</strong></p>
+            </div>
+            <div style="background: #b4835a; color:#fef6e9; padding:16px 22px; border-radius:30px; font-weight:600; text-align:center;">
+                ✦ 路飞用笑声和拳头，把“自由”与“伙伴”写进了大海的每一个浪花里 ✦
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ⚓ “将笑容带回世界” —— 太阳神·尼卡  |  © 海贼王 粉丝向简介
+    </div>
+</div>
+</body>
+</html>
